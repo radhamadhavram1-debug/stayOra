@@ -40,4 +40,36 @@ DELETE : /listings/:id
 CREATING NAVBAR ->
 using boilerplate.ejs ( for templating purposes) and bootstrap for navbar 
 
-CREATING FOOTER ->
+
+CREATING NAVBAR and FOOTER ->
+
+using boilerplate.ejs ( for templating purposes) and bootstrap for navbar 
+
+
+FORM VALIDATIONS ->
+types -> client form validations(all useful data from frontend to backend) and server(all rules of database/Schema is followed OR  errors handling)
+
+added required attribute to imp field in new.ejs 
+
+
+SUCCESS AND FAILURE TEXT ->
+success msg - if all details added correctly 
+failure msg - if our validation is failed 
+
+
+ ₹ <%= listing.price?.toLocaleString("en-IN") ?? "Price unavailable" %> / night
+  (line 24, index.ejs)
+ This handles three situations:
+- If price has a value → displays the formatted price.
+- If price is null → displays Price unavailable.
+- If price is undefined → displays Price unavailable.
+
+
+CUSTOM ERROR HANDLING ->
+made a route for error handling 
+
+custom wrapAsync -> 
+is a helper function used to handle errors in asynchronous functions, especially in Node.js, Express.js, and MongoDB applications.
+
+custom expressError -> 
+This code creates a custom error class in JavaScript using the built-in Error class. In Express.js, we commonly use it to create errors with custom HTTP status codes and messages.
