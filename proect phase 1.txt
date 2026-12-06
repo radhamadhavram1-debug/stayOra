@@ -73,3 +73,26 @@ is a helper function used to handle errors in asynchronous functions, especially
 
 custom expressError -> 
 This code creates a custom error class in JavaScript using the built-in Error class. In Express.js, we commonly use it to create errors with custom HTTP status codes and messages.
+
+creating error.ejs 
+
+
+VALIDATION OF SCHEMA    -> (using joi )
+
+Schema validation is the process of checking whether the data entered by a user follows the required rules and format.
+
+Example: While creating a user account:
+- Name should not be empty.
+- Email should be in a valid format.
+- Password should have a minimum length.
+It helps prevent incorrect or invalid data from being stored in the database.
+Joi NPM Package
+Joi is an NPM package used in Node.js to perform schema validation. It allows us to define rules for data and check whether the received data follows those rules.
+
+Joi.object() – Creates a validation schema.
+Joi.string() – Checks that the value is a string.
+Joi.number() – Checks that the value is a number.
+required() – Makes a field compulsory.
+min(18) – Sets the minimum value to 18.
+email() – Checks whether the email format is valid.
+validate() – Checks the given data against the schema.

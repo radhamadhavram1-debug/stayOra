@@ -7,7 +7,8 @@ const path = require('path');
 const methodOverride = require("method-override"); 
 const ejsMate = require("ejs-mate"); 
 const wrapAsync = require('./utils/wrapAsync.js'); 
-const expressEror = require('./utils/expressError.js'); 
+const expressError = require('./utils/expressError.js'); 
+const {listingSchema} = require("./schema.js"); 
 
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, "views"));
@@ -29,23 +30,25 @@ async function main() {
 }
 
 app.get('/', (req, res) => {
-    res.send("working");
+    res.render('./listings/home.ejs'); 
 })
 
 app.get('/listings', wrapAsync (async (req, res) => {
     const allListings = await listing.find({});
-    console.log(allListings[0].image);
+   
     res.render('./listings/index.ejs', { allListings });
 }))
 
 
 app.post('/listings', wrapAsync (async (req, res, next) => {
    
-    if(!req.body.listing){
-        throw new ExpressError(400, "Send valid data for listing"); 
+    let result = listingSchema.validate(req.body); 
+    
+    if(result.error){
+        throw new expressError(404, result.error); 
     }
-
     const newListing = new listing(req.body.listing);
+
     await newListing.save();
     res.redirect('/listings');
   
@@ -90,15 +93,25 @@ app.delete("/listings/:id", wrapAsync( async (req, res)=>{
     res.redirect("/listings"); 
 })) 
 
-app.all('/{*splat}', (req, res, next)=>{
-    res.send(new expressEror(404, "Page not found")); 
-})
 
-app.use((err, req, res, next)=>{
-    let {statusCode= 500, message = "something went wrong "} = err;
-    res.status(statusCode).send(message); 
-})
+// Catch-all route
+app.all("/{*splat}", (req, res, next) => {
+    next(new expressError(404, "Page not found"));
+});
+
+
+// Error-handling middleware
+app.use((err, req, res, next) => {
+
+    if (res.headersSent) {
+        return next(err);
+    }
+
+    let { statusCode = 500, message = "Something went wrong" } = err;
+
+    res.status(statusCode).render("./listings/error.ejs", { message });
+});
 
 app.listen(3000, () => {
-    console.log("on port 3000")
+    console.log("on port 3000");
 })
