@@ -33,6 +33,18 @@ app.get('/', (req, res) => {
     res.render('./listings/home.ejs'); 
 })
 
+const validateListing = (req, res, next) =>{
+    let {error} = listingSchema.validate(req.body); 
+    
+    if(error){
+        let errMessage = error.details.map((el)=>el.message).join(","); 
+        throw new expressError(40, errMessage); 
+    }else{
+        next(); 
+    }
+}
+
+
 app.get('/listings', wrapAsync (async (req, res) => {
     const allListings = await listing.find({});
    
@@ -40,13 +52,9 @@ app.get('/listings', wrapAsync (async (req, res) => {
 }))
 
 
-app.post('/listings', wrapAsync (async (req, res, next) => {
+app.post('/listings', validateListing ,wrapAsync (async (req, res, next) => {
    
-    let result = listingSchema.validate(req.body); 
-    
-    if(result.error){
-        throw new expressError(404, result.error); 
-    }
+   
     const newListing = new listing(req.body.listing);
 
     await newListing.save();
@@ -75,7 +83,7 @@ app.get('/listings/:id/edit', wrapAsync( async (req, res) => {
 }))
 
 
-app.put('/listings/:id', wrapAsync( async (req, res) => {
+app.put('/listings/:id', validateListing , wrapAsync( async (req, res) => {
     let { id } = req.params;
 
     await listing.findByIdAndUpdate(id, {
