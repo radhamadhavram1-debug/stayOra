@@ -21,7 +21,7 @@
             <h5 class="card-title"><%= listing.title %></h5>
 
             <p class="card-text">
-          ₹ <%= listing.price?.toLocaleString("en-IN") ?? "Price unavailable" %> / night
+          ₹ <%= listing.price ?? "Price unavailable" %> / night
             </p>
 
             <a href="/listings/<%= listing._id %>" class="btn btn-primary">

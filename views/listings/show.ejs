@@ -2,7 +2,7 @@
 
 <body>
     <br/><br />
-    <div class="card row offset-2" style="width: 60%;">
+    <div class="card row offset-3" style="width:38%;">
         
         <img src="<%= listingData.image.url %>" class="card-img-top" alt="An img is here" />
         <div class="card-body">
@@ -20,7 +20,7 @@
             <li class="list-group-item">
                 <%= listingData.description %>
             </li>
-            <li class="list-group-item" <%=listingData.price.toLocaleString("en-IN") %></li>
+            <li class="list-group-item" <%=listingData.price %></li>
             <li class="list-group-item">
                 <%= listingData.location %>
             </li>
@@ -37,4 +37,20 @@
         </div>
     </div>
     <br/><br />
+    <hr>
+    <div class="col-6 offset-3 mb-3" >
+        <h4>Leave a Review</h4>
+        <form>
+            <div class="mb-3 mt-3">
+                <label class="form-label" for="rating">Rating</label>
+                <input class="form-range" type="range" min="1" max="5" id="rating" name="review[rating]" />
+            </div>
+
+            <div class="mb-3 mt-3">
+                <label class="form-label"  for="comment" >Comments</label>
+                <textarea class="form-control"   name="review[comment]" id="comment" cols="30" rows="5"></textarea>
+            </div>
+            <buttton class="btn btn-outline-dark">Submit</buttton>
+        </form>
+    </div>
 </body>

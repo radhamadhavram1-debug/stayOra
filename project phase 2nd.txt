@@ -1,0 +1,48 @@
+HANDLING DELETION -> 
+using mongoose middlewares 
+
+We can use 2 middlewares 
+Pre - run before the query is executed
+Post - run after the query is executed
+
+ex.
+
+abcdSchema.pre("findByIdAndDelete", async ()=>{
+    console.log("pre)';
+})
+
+
+abcdSchema.post("findByIdAndDelete", async ()=>{
+    console.log("post)';
+})
+
+let res = async () =>{
+    findByIdAndDelete("_id);
+    console.log("deleted"); 
+}
+
+
+
+output->
+pre
+deleted
+post
+
+
+
+---------------------------------
+
+creeating 
+New Model - Reivews
+
+comment (String) 
+rating( 1 to 5) (number/scale)  
+createdAt ( Date and Time)
+
+-----------------------------
+added reviews property for each listing in listing.js 
+
+creating a review-
+step 1 - creating review form ( added form at show.ejs)
+step 2 - submitting the form ( POST: /listings/:id/reviews )
+
