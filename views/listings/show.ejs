@@ -40,7 +40,7 @@
     <hr>
     <div class="col-6 offset-3 mb-3" >
         <h4>Leave a Review</h4>
-        <form>
+        <form action="/listings/<%= listingData._id %>/review" method="POST" novalidate class="needs-validation">
             <div class="mb-3 mt-3">
                 <label class="form-label" for="rating">Rating</label>
                 <input class="form-range" type="range" min="1" max="5" id="rating" name="review[rating]" />
@@ -48,9 +48,11 @@
 
             <div class="mb-3 mt-3">
                 <label class="form-label"  for="comment" >Comments</label>
-                <textarea class="form-control"   name="review[comment]" id="comment" cols="30" rows="5"></textarea>
+                <textarea class="form-control"   name="review[comment]" id="comment" cols="30" rows="5" required></textarea>
+                <div class="invalid-feedback">Please add some comment for review</div>
             </div>
-            <buttton class="btn btn-outline-dark">Submit</buttton>
+            
+            <button type="submit" class="btn btn-outline-dark">Submit</button>
         </form>
     </div>
 </body>

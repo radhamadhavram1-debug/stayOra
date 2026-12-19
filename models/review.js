@@ -1,5 +1,5 @@
 const mongoose = require('mongoose');
-const Schema = require('Schema'); 
+const Schema = mongoose.Schema; 
 
 const reviewSchema = new Schema({
     name: String,

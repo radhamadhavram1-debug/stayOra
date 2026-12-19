@@ -35,7 +35,7 @@ post
 creeating 
 New Model - Reivews
 
-comment (String) 
+comment (String)                                                
 rating( 1 to 5) (number/scale)  
 createdAt ( Date and Time)
 
@@ -45,4 +45,9 @@ added reviews property for each listing in listing.js
 creating a review-
 step 1 - creating review form ( added form at show.ejs)
 step 2 - submitting the form ( POST: /listings/:id/reviews )
+------------------------------------------------
 
+VALIDATION for reviews ->
+
+just add novalidate keyword and needs-validation class in review form 
+and created reviewSchema in schema.js and accessed and used in app.js in same way like listingSchema. 
