@@ -3,6 +3,10 @@ const Schema = mongoose.Schema;
 
 const reviewSchema = new Schema({
     name: String,
+     comment: {
+        type: String,
+        required: true
+    }, 
     rating: {
         type: Number,
         min: 1,
@@ -14,6 +18,7 @@ const reviewSchema = new Schema({
     }
 });
 
-module.exports = mongoose.model("Reviews", reviewSchema); 
+const Review = mongoose.model("Review", reviewSchema);
 
+module.exports = Review;
 

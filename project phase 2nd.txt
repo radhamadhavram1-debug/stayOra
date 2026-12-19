@@ -51,3 +51,8 @@ VALIDATION for reviews ->
 
 just add novalidate keyword and needs-validation class in review form 
 and created reviewSchema in schema.js and accessed and used in app.js in same way like listingSchema. 
+
+
+RENDER REVIEWS ->
+
+updated show.ejs file for rendering reviews . 
